@@ -101,6 +101,10 @@ export default function Login() {
             {isLoading ? 'Signing in...' : 'Sign in'}
             {!isLoading && <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}
           </button>
+          
+          <p className="text-xs text-center text-gray-500 mt-4">
+            Note: Our free backend server sleeps when inactive. The first login may take up to <strong>50 seconds</strong>.
+          </p>
         </form>
       </div>
     </div>
