@@ -12,7 +12,8 @@ export default function Dashboard() {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch('http://localhost:5001/api/products');
+      const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001/api';
+      const response = await fetch(`${API_BASE_URL}/products`);
       if (!response.ok) {
         throw new Error('Failed to fetch products');
       }
@@ -31,7 +32,8 @@ export default function Dashboard() {
 
   const confirmDelete = async (id) => {
     try {
-      const response = await fetch(`http://localhost:5001/api/products/${id}`, {
+      const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001/api';
+      const response = await fetch(`${API_BASE_URL}/products/${id}`, {
         method: 'DELETE'
       });
       if (response.ok) {

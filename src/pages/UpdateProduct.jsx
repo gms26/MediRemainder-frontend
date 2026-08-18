@@ -21,7 +21,8 @@ export default function UpdateProduct() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const response = await fetch(`http://localhost:5001/api/products/${id}`);
+        const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001/api';
+        const response = await fetch(`${API_BASE_URL}/products/${id}`);
         if (!response.ok) {
           throw new Error('Failed to fetch product details');
         }
@@ -65,7 +66,8 @@ export default function UpdateProduct() {
     setSuccess(false);
     
     try {
-      const response = await fetch(`http://localhost:5001/api/products/${id}`, {
+      const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001/api';
+      const response = await fetch(`${API_BASE_URL}/products/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
