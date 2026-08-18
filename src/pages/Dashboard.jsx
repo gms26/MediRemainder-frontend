@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../utils/api';
 
 export default function Dashboard() {
   const { user, logout } = useAuth();
@@ -12,7 +13,7 @@ export default function Dashboard() {
 
   const fetchProducts = async () => {
     try {
-      const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001/api';
+
       const response = await fetch(`${API_BASE_URL}/products`);
       if (!response.ok) {
         throw new Error('Failed to fetch products');
@@ -32,7 +33,7 @@ export default function Dashboard() {
 
   const confirmDelete = async (id) => {
     try {
-      const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001/api';
+
       const response = await fetch(`${API_BASE_URL}/products/${id}`, {
         method: 'DELETE'
       });

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { API_BASE_URL } from '../utils/api';
 
 export default function UpdateProduct() {
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ export default function UpdateProduct() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001/api';
+
         const response = await fetch(`${API_BASE_URL}/products/${id}`);
         if (!response.ok) {
           throw new Error('Failed to fetch product details');
@@ -66,7 +67,6 @@ export default function UpdateProduct() {
     setSuccess(false);
     
     try {
-      const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001/api';
       const response = await fetch(`${API_BASE_URL}/products/${id}`, {
         method: 'PUT',
         headers: {
