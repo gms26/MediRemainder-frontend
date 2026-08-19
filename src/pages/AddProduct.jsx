@@ -168,13 +168,13 @@ export default function AddProduct() {
                       name="upcCode"
                       value={formData.upcCode}
                       onChange={handleChange}
-                      className="flex-grow px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-200 font-medium text-slate-900 placeholder:text-slate-400"
+                      className="flex-grow min-w-0 px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-200 font-medium text-slate-900 placeholder:text-slate-400"
                       placeholder="Enter or scan code"
                     />
                     <button 
                       type="button"
                       onClick={() => setIsScanning(!isScanning)}
-                      className={`px-5 py-3.5 rounded-xl border flex items-center font-bold transition-all duration-200 ${isScanning ? 'bg-red-50 text-red-600 border-red-200 hover:bg-red-100' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 shadow-sm'}`}
+                      className={`px-5 py-3.5 flex-shrink-0 rounded-xl border flex items-center font-bold transition-all duration-200 ${isScanning ? 'bg-red-50 text-red-600 border-red-200 hover:bg-red-100' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 shadow-sm'}`}
                       title="Scan Barcode"
                     >
                       {isScanning ? <X className="w-5 h-5" /> : <ScanLine className="w-5 h-5" />}
