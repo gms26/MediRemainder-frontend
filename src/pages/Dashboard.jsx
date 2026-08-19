@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
-import { API_BASE_URL } from '../utils/api';
+import { apiFetch } from '../utils/api';
 import { Package2, LogOut, Plus, Trash2, Edit2, AlertCircle, Clock } from 'lucide-react';
 
 export default function Dashboard() {
@@ -14,7 +14,7 @@ export default function Dashboard() {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/products`);
+      const response = await apiFetch('/products');
       if (!response.ok) {
         throw new Error('Failed to fetch products');
       }
@@ -33,7 +33,7 @@ export default function Dashboard() {
 
   const confirmDelete = async (id) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/products/${id}`, {
+      const response = await apiFetch(`/products/${id}`, {
         method: 'DELETE'
       });
       if (response.ok) {

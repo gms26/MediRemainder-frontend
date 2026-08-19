@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { API_BASE_URL } from '../utils/api';
+import { apiFetch } from '../utils/api';
 import { Package2, ArrowRight } from 'lucide-react';
 
 export default function Login() {
@@ -18,8 +18,7 @@ export default function Login() {
     setIsLoading(true);
 
     try {
-
-      const response = await fetch(`${API_BASE_URL}/auth/login`, {
+      const response = await apiFetch('/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),

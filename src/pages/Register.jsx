@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { API_BASE_URL } from '../utils/api';
+import { apiFetch } from '../utils/api';
 import { Package2, ArrowRight } from 'lucide-react';
 
 export default function Register() {
@@ -17,8 +17,7 @@ export default function Register() {
     setIsLoading(true);
 
     try {
-
-      const response = await fetch(`${API_BASE_URL}/auth/register`, {
+      const response = await apiFetch('/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password }),

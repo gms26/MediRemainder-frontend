@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { API_BASE_URL } from '../utils/api';
+import { apiFetch } from '../utils/api';
 import { ArrowLeft, Save, Edit2 } from 'lucide-react';
 
 export default function UpdateProduct() {
@@ -23,7 +23,7 @@ export default function UpdateProduct() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/products/${id}`);
+        const response = await apiFetch(`/products/${id}`);
         if (!response.ok) {
           throw new Error('Failed to fetch product details');
         }
@@ -67,7 +67,7 @@ export default function UpdateProduct() {
     setSuccess(false);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/products/${id}`, {
+      const response = await apiFetch(`/products/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

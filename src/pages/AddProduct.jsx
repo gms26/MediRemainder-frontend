@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { API_BASE_URL } from '../utils/api';
+import { apiFetch } from '../utils/api';
 import { Html5QrcodeScanner } from 'html5-qrcode';
 import { ArrowLeft, Save, ScanLine, X } from 'lucide-react';
 
@@ -82,7 +82,7 @@ export default function AddProduct() {
         quantity: formData.quantity
       };
 
-      const response = await fetch(`${API_BASE_URL}/products`, {
+      const response = await apiFetch('/products', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
