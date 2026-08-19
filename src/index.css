@@ -1,16 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0984e3;
-  --color-secondary: #e17055;
-  --color-background: #ffffff;
-  --color-foreground: #0f172a;
+  --color-primary: #4F46E5; /* Indigo 600 */
+  --color-primary-hover: #4338CA; /* Indigo 700 */
+  --color-secondary: #0EA5E9; /* Sky 500 */
+  --color-accent: #8B5CF6; /* Violet 500 */
+  --color-background: #F8FAFC; /* Slate 50 */
+  --color-foreground: #0F172A; /* Slate 900 */
+  
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Utilities for Animations and Gradients */
+.glass-effect {
+  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-sm;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+}
+
+/* Animation Utilities */
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Html5QrcodeScanner UI Overrides */
